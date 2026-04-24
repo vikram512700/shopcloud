@@ -1,0 +1,18 @@
+groups:
+  - name: shopcloud.alerts
+    rules:
+      - alert: ShopCloudGatewayDown
+        expr: up{job="mobile-api-gateway"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: Mobile API gateway is down
+      - alert: HighCartErrorBudgetBurn
+        expr: increase(shopcloud_cart_service_requests_total[5m]) > 500
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: Cart traffic spiked sharply
+

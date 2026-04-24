@@ -1,0 +1,13 @@
+[Unit]
+Description=ShopCloud {{ service_name }}
+After=network.target
+
+[Service]
+User={{ shopcloud_user }}
+WorkingDirectory={{ service_workdir }}
+ExecStart={{ service_command }}
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+

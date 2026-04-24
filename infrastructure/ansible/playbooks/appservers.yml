@@ -1,0 +1,8 @@
+- hosts: app_servers
+  become: true
+  roles:
+    - python-app
+    - nodejs-app
+    - java-app
+    - golang-app
+

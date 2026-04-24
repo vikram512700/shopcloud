@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: shopcloud-image-tags
+  namespace: production
+data:
+  release-channel: production

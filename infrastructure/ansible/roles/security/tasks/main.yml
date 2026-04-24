@@ -1,0 +1,10 @@
+- name: Disable password authentication in sshd
+  ansible.builtin.lineinfile:
+    path: /etc/ssh/sshd_config
+    regexp: '^PasswordAuthentication'
+    line: 'PasswordAuthentication no'
+
+- name: Ensure UFW is enabled
+  community.general.ufw:
+    state: enabled
+

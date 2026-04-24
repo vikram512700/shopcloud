@@ -1,0 +1,14 @@
+python_services:
+  - user-service
+  - payment-service
+  - notification-service
+  - recommendation-engine
+node_services:
+  - cart-service
+  - mobile-api-gateway
+java_services:
+  - order-service
+golang_services:
+  - product-catalog
+  - inventory-service
+

@@ -1,0 +1,96 @@
+trigger:
+  branches:
+    include:
+      - main
+      - develop
+  paths:
+    include:
+      - frontend/*
+      - infrastructure/*
+      - monitoring/*
+      - services/*
+      - shared/*
+      - scripts/*
+
+pr:
+  branches:
+    include:
+      - main
+      - develop
+
+variables:
+  azureSubscription: "Azure-Prod-Connection"
+  resourceGroup: "kml_rg_main-42f9d74a9bd64076"
+  aksCluster: "shopcloud-prod-aks"
+  acrName: "shopcloudprodacr"
+
+stages:
+  - stage: Validate
+    displayName: Validate code and infrastructure
+    jobs:
+      - job: PythonSmoke
+        pool:
+          vmImage: ubuntu-latest
+        steps:
+          - checkout: self
+          - task: UsePythonVersion@0
+            inputs:
+              versionSpec: "3.11"
+          - script: |
+              python -m pip install --upgrade pip
+              pip install -r services/user-service/requirements.txt
+              pip install -r services/payment-service/requirements.txt
+              pip install -r services/notification-service/requirements.txt
+              pip install -r services/recommendation-engine/requirements.txt
+              pytest services/user-service/tests
+            displayName: Run Python smoke tests
+      - job: TerraformValidate
+        pool:
+          vmImage: ubuntu-latest
+        steps:
+          - checkout: self
+          - task: TerraformInstaller@1
+            inputs:
+              terraformVersion: "1.7.5"
+          - script: |
+              terraform -chdir=infrastructure/terraform/environments/dev init -backend=false
+              terraform -chdir=infrastructure/terraform/environments/dev validate
+            displayName: Validate Terraform
+      - job: ContainerPlan
+        pool:
+          vmImage: ubuntu-latest
+        steps:
+          - checkout: self
+          - script: docker compose config
+            displayName: Validate Docker Compose
+
+  - stage: Build
+    displayName: Build and publish images
+    dependsOn: Validate
+    jobs:
+      - job: BuildImages
+        pool:
+          vmImage: ubuntu-latest
+        steps:
+          - checkout: self
+          - script: |
+              echo "Build and push image workflow is scaffolded for ACR integration."
+              echo "Replace this step with docker buildx bake and cosign signing in production."
+            displayName: Build placeholder
+
+  - stage: DeployDev
+    displayName: Deploy to dev
+    dependsOn: Build
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/develop'))
+    jobs:
+      - deployment: DevApply
+        environment: shopcloud-dev
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                - script: |
+                    echo "Terraform and AKS deployment hooks belong here."
+                    echo "Argo CD will take over cluster convergence once GitOps is enabled."
+                  displayName: Dev deployment placeholder

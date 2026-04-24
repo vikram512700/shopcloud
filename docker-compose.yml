@@ -1,0 +1,160 @@
+services:
+  web-ui:
+    build:
+      context: ./frontend/web-ui
+    environment:
+      VITE_GATEWAY_URL: http://localhost:8000
+    ports:
+      - "${WEB_UI_PORT:-3000}:3000"
+    depends_on:
+      - mobile-api-gateway
+
+  admin-dashboard:
+    build:
+      context: ./frontend/admin-dashboard
+    environment:
+      VITE_GATEWAY_URL: http://localhost:8000
+    ports:
+      - "${ADMIN_DASHBOARD_PORT:-3001}:3000"
+    depends_on:
+      - mobile-api-gateway
+
+  mobile-api-gateway:
+    build:
+      context: ./frontend/mobile-api-gateway
+    environment:
+      PORT: 8000
+      SHOPCLOUD_ENV: ${SHOPCLOUD_ENV:-development}
+      USER_SERVICE_URL: ${USER_SERVICE_URL:-http://user-service:8001}
+      PRODUCT_CATALOG_URL: ${PRODUCT_CATALOG_URL:-http://product-catalog:8002}
+      CART_SERVICE_URL: ${CART_SERVICE_URL:-http://cart-service:8003}
+      ORDER_SERVICE_URL: ${ORDER_SERVICE_URL:-http://order-service:8004}
+      PAYMENT_SERVICE_URL: ${PAYMENT_SERVICE_URL:-http://payment-service:8005}
+      INVENTORY_SERVICE_URL: ${INVENTORY_SERVICE_URL:-http://inventory-service:8006}
+    ports:
+      - "${GATEWAY_PORT:-8000}:8000"
+    depends_on:
+      - user-service
+      - product-catalog
+      - cart-service
+      - order-service
+      - payment-service
+      - inventory-service
+
+  user-service:
+    build:
+      context: ./services/user-service
+    environment:
+      PORT: 8001
+      SHOPCLOUD_ENV: ${SHOPCLOUD_ENV:-development}
+    ports:
+      - "8001:8001"
+
+  product-catalog:
+    build:
+      context: ./services/product-catalog
+    environment:
+      PORT: 8002
+      SHOPCLOUD_ENV: ${SHOPCLOUD_ENV:-development}
+    ports:
+      - "8002:8002"
+
+  cart-service:
+    build:
+      context: ./services/cart-service
+    environment:
+      PORT: 8003
+      SHOPCLOUD_ENV: ${SHOPCLOUD_ENV:-development}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+    ports:
+      - "8003:8003"
+    depends_on:
+      - redis
+
+  order-service:
+    build:
+      context: ./services/order-service
+    environment:
+      SERVER_PORT: 8004
+      SHOPCLOUD_ENV: ${SHOPCLOUD_ENV:-development}
+      RABBITMQ_URL: ${RABBITMQ_URL:-amqp://shopcloud:shopcloud@rabbitmq:5672/}
+    ports:
+      - "8004:8004"
+    depends_on:
+      - rabbitmq
+
+  payment-service:
+    build:
+      context: ./services/payment-service
+    environment:
+      PORT: 8005
+      SHOPCLOUD_ENV: ${SHOPCLOUD_ENV:-development}
+    ports:
+      - "8005:8005"
+
+  inventory-service:
+    build:
+      context: ./services/inventory-service
+    environment:
+      PORT: 8006
+      SHOPCLOUD_ENV: ${SHOPCLOUD_ENV:-development}
+    ports:
+      - "8006:8006"
+
+  notification-service:
+    build:
+      context: ./services/notification-service
+    environment:
+      PORT: 8007
+      SHOPCLOUD_ENV: ${SHOPCLOUD_ENV:-development}
+      RABBITMQ_URL: ${RABBITMQ_URL:-amqp://shopcloud:shopcloud@rabbitmq:5672/}
+    ports:
+      - "8007:8007"
+    depends_on:
+      - rabbitmq
+
+  recommendation-engine:
+    build:
+      context: ./services/recommendation-engine
+    environment:
+      PORT: 8008
+      SHOPCLOUD_ENV: ${SHOPCLOUD_ENV:-development}
+    ports:
+      - "8008:8008"
+
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-shopcloud}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-shopcloud}
+      POSTGRES_DB: ${POSTGRES_DB:-shopcloud}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql:ro
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  rabbitmq:
+    image: rabbitmq:3.12-management-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: shopcloud
+      RABBITMQ_DEFAULT_PASS: shopcloud
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+  prometheus:
+    image: prom/prometheus:latest
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
+    ports:
+      - "9090:9090"
+
+volumes:
+  postgres_data:

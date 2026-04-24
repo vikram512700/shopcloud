@@ -1,0 +1,11 @@
+- name: Install PostgreSQL
+  ansible.builtin.package:
+    name: postgresql
+    state: present
+
+- name: Deploy PostgreSQL config
+  ansible.builtin.template:
+    src: postgresql.conf.j2
+    dest: /etc/postgresql/postgresql.conf
+    mode: "0644"
+

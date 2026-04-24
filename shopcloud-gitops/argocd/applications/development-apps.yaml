@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: shopcloud-development
+  namespace: argocd
+spec:
+  project: shopcloud
+  source:
+    repoURL: https://github.com/your-org/shopcloud-gitops.git
+    targetRevision: main
+    path: apps/development
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: development
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+

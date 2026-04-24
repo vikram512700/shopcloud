@@ -1,0 +1,11 @@
+- hosts: all
+  become: true
+  roles:
+    - common
+    - security
+
+- import_playbook: webservers.yml
+- import_playbook: appservers.yml
+- import_playbook: databases.yml
+- import_playbook: monitoring.yml
+

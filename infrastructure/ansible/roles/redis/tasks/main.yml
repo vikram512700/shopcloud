@@ -1,0 +1,5 @@
+- name: Install redis
+  ansible.builtin.package:
+    name: redis-server
+    state: present
+

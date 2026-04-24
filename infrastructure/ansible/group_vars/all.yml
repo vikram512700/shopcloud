@@ -1,0 +1,12 @@
+shopcloud_env: development
+shopcloud_user: shopcloud
+devops_admin_user: devops-admin
+timezone: UTC
+base_packages:
+  - curl
+  - git
+  - htop
+  - jq
+  - vim
+  - wget
+

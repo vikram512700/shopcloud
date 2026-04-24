@@ -1,0 +1,14 @@
+- name: Ensure platform users exist
+  ansible.builtin.user:
+    name: "{{ item }}"
+    shell: /bin/bash
+    create_home: true
+  loop:
+    - "{{ devops_admin_user }}"
+    - "{{ shopcloud_user }}"
+
+- name: Install baseline packages
+  ansible.builtin.package:
+    name: "{{ base_packages }}"
+    state: present
+

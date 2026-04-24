@@ -1,0 +1,188 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mobile-api-gateway
+  namespace: development
+  labels:
+    app: mobile-api-gateway
+    metrics: "enabled"
+spec:
+  selector:
+    app: mobile-api-gateway
+  ports:
+    - name: http
+      port: 8000
+      targetPort: 8000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: user-service
+  namespace: development
+  labels:
+    app: user-service
+    metrics: "enabled"
+spec:
+  selector:
+    app: user-service
+  ports:
+    - name: http
+      port: 8001
+      targetPort: 8001
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: product-catalog
+  namespace: development
+  labels:
+    app: product-catalog
+    metrics: "enabled"
+spec:
+  selector:
+    app: product-catalog
+  ports:
+    - name: http
+      port: 8002
+      targetPort: 8002
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cart-service
+  namespace: development
+  labels:
+    app: cart-service
+    metrics: "enabled"
+spec:
+  selector:
+    app: cart-service
+  ports:
+    - name: http
+      port: 8003
+      targetPort: 8003
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: order-service
+  namespace: development
+  labels:
+    app: order-service
+    metrics: "enabled"
+spec:
+  selector:
+    app: order-service
+  ports:
+    - name: http
+      port: 8004
+      targetPort: 8004
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: payment-service
+  namespace: development
+  labels:
+    app: payment-service
+    metrics: "enabled"
+spec:
+  selector:
+    app: payment-service
+  ports:
+    - name: http
+      port: 8005
+      targetPort: 8005
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: inventory-service
+  namespace: development
+  labels:
+    app: inventory-service
+    metrics: "enabled"
+spec:
+  selector:
+    app: inventory-service
+  ports:
+    - name: http
+      port: 8006
+      targetPort: 8006
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: notification-service
+  namespace: development
+  labels:
+    app: notification-service
+    metrics: "enabled"
+spec:
+  selector:
+    app: notification-service
+  ports:
+    - name: http
+      port: 8007
+      targetPort: 8007
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: recommendation-engine
+  namespace: development
+  labels:
+    app: recommendation-engine
+    metrics: "enabled"
+spec:
+  selector:
+    app: recommendation-engine
+  ports:
+    - name: http
+      port: 8008
+      targetPort: 8008
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-ui
+  namespace: development
+  labels:
+    app: web-ui
+spec:
+  selector:
+    app: web-ui
+  ports:
+    - name: http
+      port: 3000
+      targetPort: 3000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: admin-dashboard
+  namespace: development
+  labels:
+    app: admin-dashboard
+spec:
+  selector:
+    app: admin-dashboard
+  ports:
+    - name: http
+      port: 3000
+      targetPort: 3000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rabbitmq
+  namespace: development
+  labels:
+    app: rabbitmq
+spec:
+  selector:
+    app: rabbitmq
+  ports:
+    - name: amqp
+      port: 5672
+      targetPort: 5672

@@ -1,0 +1,61 @@
+:root {
+  --bg: #101822;
+  --panel: rgba(18, 29, 43, 0.84);
+  --panel-border: rgba(255, 255, 255, 0.08);
+  --text: #f5f2ec;
+  --muted: #aeb8c4;
+  --accent: #f0b54a;
+  font-family: "Verdana", "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    linear-gradient(135deg, rgba(240, 181, 74, 0.16), transparent 40%),
+    linear-gradient(225deg, rgba(48, 125, 255, 0.18), transparent 35%),
+    var(--bg);
+  color: var(--text);
+}
+
+.dashboard-shell {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 20px 72px;
+}
+
+.dashboard-header {
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  color: var(--accent);
+  font-size: 0.78rem;
+}
+
+h1 {
+  margin: 10px 0;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+}
+
+.summary-card {
+  padding: 24px;
+  background: var(--panel);
+  border-radius: 24px;
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(16px);
+}
+
+pre {
+  overflow: auto;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+

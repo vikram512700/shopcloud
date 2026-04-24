@@ -1,0 +1,5 @@
+postgres_databases:
+  - shopcloud_users
+  - shopcloud_orders
+  - shopcloud_payments
+

@@ -1,0 +1,99 @@
+:root {
+  color-scheme: light;
+  --bg: #f7f2e8;
+  --card: rgba(255, 255, 255, 0.86);
+  --text: #1b1d23;
+  --muted: #56606f;
+  --accent: #d95d39;
+  --accent-dark: #9f3a20;
+  --border: rgba(27, 29, 35, 0.08);
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, rgba(217, 93, 57, 0.2), transparent 35%),
+    radial-gradient(circle at bottom right, rgba(28, 116, 188, 0.12), transparent 30%),
+    var(--bg);
+  color: var(--text);
+}
+
+.page-shell {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 48px 20px 72px;
+}
+
+.hero {
+  margin-bottom: 32px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  font-size: 0.8rem;
+  color: var(--accent-dark);
+}
+
+.hero h1 {
+  margin: 8px 0 12px;
+  font-size: clamp(2.8rem, 5vw, 5rem);
+}
+
+.hero-copy,
+.status {
+  max-width: 720px;
+  color: var(--muted);
+}
+
+.platform-card,
+.product-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 24px;
+  backdrop-filter: blur(10px);
+}
+
+.platform-card {
+  margin-bottom: 24px;
+}
+
+.platform-card pre {
+  overflow: auto;
+  font-size: 0.88rem;
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.product-sku {
+  color: var(--accent-dark);
+  text-transform: uppercase;
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+}
+
+button {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 999px;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+button:hover {
+  background: var(--accent-dark);
+}
+

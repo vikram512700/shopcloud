@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: shopcloud
+  namespace: argocd
+spec:
+  description: ShopCloud application deployments
+  sourceRepos:
+    - https://github.com/your-org/shopcloud-gitops.git
+    - https://github.com/your-org/shopcloud.git
+  destinations:
+    - namespace: development
+      server: https://kubernetes.default.svc
+    - namespace: staging
+      server: https://kubernetes.default.svc
+    - namespace: production
+      server: https://kubernetes.default.svc
+  clusterResourceWhitelist:
+    - group: '*'
+      kind: '*'
+
